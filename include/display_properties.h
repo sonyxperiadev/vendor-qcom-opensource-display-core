@@ -280,6 +280,9 @@
 #define DISABLE_ABC_PRIMARY               DISPLAY_PROP("disable_abc_primary")
 #define DISABLE_ABC_SECONDARY             DISPLAY_PROP("disable_abc_secondary")
 
+// Compose SOLID_COLOR layers on GPU instead of HW solid fill (dim layer) stages
+#define DISABLE_HW_SOLID_FILL             DISPLAY_PROP("disable_hw_solid_fill")
+
 // Add all other.properties above
 // End of property
 // clang-format on

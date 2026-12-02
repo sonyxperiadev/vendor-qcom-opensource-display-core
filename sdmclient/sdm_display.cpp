@@ -582,6 +582,13 @@ DisplayError SDMDisplay::Init() {
     swap_interval_zero_ = true;
   }
 
+  int disable_hw_solid_fill = 0;
+  SDMDebugHandler::Get()->GetProperty(DISABLE_HW_SOLID_FILL, &disable_hw_solid_fill);
+  disable_hw_solid_fill_ = (disable_hw_solid_fill == 1);
+  if (disable_hw_solid_fill_) {
+    DLOGI("HW solid fill disabled, SOLID_COLOR layers go to GPU");
+  }
+
   idle_active_ms_ = SDMDebugHandler::GetIdleTimeoutMs();
 
   client_target_ = new SDMLayer(id_, buffer_allocator_);
@@ -838,7 +845,11 @@ void SDMDisplay::BuildLayerStack() {
                "for display [%" PRIu64 "]-[%" PRIu64 "]",
                sdm_layer->GetId(), id_, type_);
     } else if (requested_composition == SDMCompositionType::COMP_SOLID_COLOR) {
-      layer->flags.solid_fill = true;
+      if (disable_hw_solid_fill_) {
+        layer->flags.skip = true;
+      } else {
+        layer->flags.solid_fill = true;
+      }
     }
 
     if (!sdm_layer->IsDataSpaceSupported()) {

@@ -627,6 +627,7 @@ public:
   SDMPowerMode current_power_mode_ = SDMPowerMode::POWER_MODE_OFF;
   SDMPowerMode pending_power_mode_ = SDMPowerMode::POWER_MODE_OFF;
   bool swap_interval_zero_ = false;
+  bool disable_hw_solid_fill_ = false;
   bool display_paused_ = false;
   uint32_t min_refresh_rate_ = 0;
   uint32_t max_refresh_rate_ = 0;
